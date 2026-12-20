@@ -19,5 +19,10 @@ fn main() {
     io_rewind::feed(s2, "xy");
     var b2: u8[>..] = [];
     assert(io_rewind::read_bytes(s2, 2, b2) == 0 && io_rewind::rewind_by(s2, 2) == 0 && s2.cursor == 0);
+    // 04: invalid rewind steps & diagnostics
+    let rc_inv = io_rewind::rewind_by(s2, -1);
+    assert(rc_inv == 1);
+    assert(io_rewind::rewind_diagnostic(0) == "ok");
+    assert(io_rewind::rewind_diagnostic(rc_inv) == "invalid rewind stream or steps");
     print("E2E OK");
 }
