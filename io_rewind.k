@@ -1,6 +1,6 @@
 namespace io_rewind;
 import std;
-import .internal.core;
+import .internal.io_rewind_core;
 
 struct RewindStream {
     cursor:      i64     = 0,
@@ -24,7 +24,7 @@ fn feed(s: RewindStream&, chunk: const u8[:]) {
 fn read_bytes(s: RewindStream&, n: i64, out: u8[>..]&) -> i64 {
     if n < 0 { return 1; }
     let rem = s.data.len - s.cursor;
-    let take = core::min_i64(n, rem);
+    let take = io_rewind_core::min_i64(n, rem);
     for i in take {
         out.push(s.data[s.cursor + i]);
     }

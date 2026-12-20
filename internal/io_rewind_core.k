@@ -1,4 +1,4 @@
-namespace core;
+namespace io_rewind_core;
 import std;
 
 fn min_i64(a: i64, b: i64) -> i64 {
