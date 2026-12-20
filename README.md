@@ -1,6 +1,6 @@
 # k-io-rewind
 
-K0015 · 有限回退 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0015 · 有限回退 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 有限回退流，维护固定大小的历史环形窗口，支持按步回退并按原字节顺序重读，超窗回退时保持读取位置不变。
 
@@ -11,7 +11,7 @@ K0015 · 有限回退 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import io_rewind;`：
 
 ```sh
-k add kense-labs/k-io-rewind --version "^0.1.0"
+k add kense-labs/k-io-rewind --version "^0.1.1"
 k lock
 k audit
 ```
