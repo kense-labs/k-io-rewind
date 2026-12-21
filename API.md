@@ -3,8 +3,15 @@
 建议导入名为 `io_rewind`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-rewind_by(input, options) -> Result
-rewind_diagnostic(error) -> Diagnostic
+feed(s&, chunk)
+read_bytes(s&, n, out&) -> i64
+peek_bytes(s&, n, out&) -> i64
+rewind_by(s&, steps) -> i64
+seek_to(s&, pos) -> i64
+available_rewind(s&) -> i64
+remaining(s&) -> i64
+reset(s&)
+rewind_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |

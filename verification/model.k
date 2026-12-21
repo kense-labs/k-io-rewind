@@ -33,4 +33,20 @@ fn main() {
             }
         }
     }
+    for pos in 0..8 {
+        var s = io_rewind::RewindStream { history_cap: 3, .. };
+        io_rewind::feed(s, src);
+        var tmp: u8[>..] = [];
+        let _ = io_rewind::read_bytes(s, 6, tmp);
+        let rc = io_rewind::seek_to(s, pos);
+        let want_s = pos >= 3;
+        var pk: u8[>..] = [];
+        let prc = io_rewind::peek_bytes(s, 2, pk);
+        let oldest_s = if s.high_water > 3 { s.high_water - 3 } else { 0 };
+        let ok = prc == 0 && io_rewind::available_rewind(s) == s.cursor - oldest_s && io_rewind::remaining(s) == 8 - s.cursor;
+        io_rewind::reset(s);
+        let ok2 = ok && s.data.len == 0 && s.cursor == 0;
+        law(k, want_s, rc == 0, ok2);
+        k += 1;
+    }
 }

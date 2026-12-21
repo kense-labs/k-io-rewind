@@ -24,5 +24,13 @@ fn main() {
     assert(rc_inv == 1);
     assert(io_rewind::rewind_diagnostic(0) == "ok");
     assert(io_rewind::rewind_diagnostic(rc_inv) == "invalid rewind stream or steps");
+    // 05: available_rewind, remaining, peek_bytes, seek_to, reset
+    assert(io_rewind::available_rewind(s) == 4 && io_rewind::remaining(s) == 0);
+    assert(io_rewind::seek_to(s, 3) == 0 && s.cursor == 3 && io_rewind::remaining(s) == 3);
+    assert(io_rewind::seek_to(s, 1) == 2);
+    var pk: u8[>..] = [];
+    assert(io_rewind::peek_bytes(s, 2, pk) == 0 && pk[..] == "de" && s.cursor == 3);
+    io_rewind::reset(s);
+    assert(s.data.len == 0 && s.cursor == 0 && s.high_water == 0);
     print("E2E OK");
 }
