@@ -4,5 +4,12 @@
   "mutant": [
     "if steps > avail",
     "if steps >= avail"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 116,
+    "prefix": 115,
+    "previousFull": 108,
+    "previousSource": "757809f4dfa48259ae4d82bef643b182de9d8c3c",
+    "preservedRowsSha256": "353221ce68f80713aa583d142efaf2039c44977d32db0d51d6ac6b56d8cc8d63"
+  }
 }
